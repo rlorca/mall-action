@@ -41,6 +41,16 @@ The [Sonnet–Fable Rust assessment](https://rlorca.github.io/mall-action/review
 
 The [Bevy assessment](https://rlorca.github.io/mall-action/reviews/index.html#bevy-sonnet-5-5) and [Macroquad assessment](https://rlorca.github.io/mall-action/reviews/index.html#macroquad-sonnet-5-5) cover separate framework-constrained Sonnet implementations.
 
+## 3D brief (Three.js)
+
+A separate benchmark version: the same game, but the brief asks for a 3D build in Three.js
+([`one_shot_prompt_3d.md`](../../blob/3d-sonnet-5-5-xhigh/one_shot_prompt_3d.md)). Its results are not comparable
+with the table above, and it has not been assessed.
+
+| Model | Branch | Play it |
+|---|---|---|
+| Claude Sonnet 5.5 (xhigh) | [`3d-sonnet-5-5-xhigh`](../../tree/3d-sonnet-5-5-xhigh) | https://rlorca.github.io/mall-action/3d-sonnet-5.5-xhigh/ |
+
 ## Using it as a benchmark
 
 When a new model comes out, give it [`one-shot-prompt.md`](one-shot-prompt.md) in an empty directory, let it work
