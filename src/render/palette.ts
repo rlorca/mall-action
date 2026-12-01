@@ -1,0 +1,47 @@
+// The shared arcade palette. Every authored material draws from these.
+export const C = {
+  ink: 0x120c24,
+  night: 0x1b1446,
+  dusk: 0x3b2a78,
+  plum: 0x52306e,
+  white: 0xf6f1e4,
+  cream: 0xe9d8b4,
+  sand: 0xcdae7e,
+  tan: 0xa87c50,
+  brown: 0x7a4a2b,
+  walnut: 0x4a2c1d,
+  red: 0xe0243a,
+  maroon: 0x8f1230,
+  coral: 0xff6b5e,
+  orange: 0xf0842c,
+  yellow: 0xffd23f,
+  gold: 0xe0a52a,
+  lime: 0x9be15d,
+  green: 0x2fa36b,
+  forest: 0x1d6048,
+  mint: 0xa8dcc4,
+  teal: 0x1d8a99,
+  cyan: 0x4fe0e8,
+  sky: 0x8fc8ff,
+  blue: 0x2f6bff,
+  navy: 0x1c2f78,
+  lavender: 0xb4a2e6,
+  purple: 0x7a3fc4,
+  magenta: 0xe23fa8,
+  pink: 0xff9ec0,
+  skin: 0xf2c39a,
+  tanSkin: 0xc98a62,
+  hair: 0x2a1812,
+  black: 0x0c0a12,
+  suit: 0x1b1924,
+  slate: 0x3c3a4a,
+  steel: 0x6d6b80,
+  silver: 0xa4a2b4,
+  pearl: 0xd2d0dc,
+  glass: 0x9fe8ff,
+} as const;
+
+export type Colour = number;
+
+export const css = (c: number, alpha = 1): string =>
+  `rgba(${(c >> 16) & 255}, ${(c >> 8) & 255}, ${c & 255}, ${alpha})`;

@@ -1,0 +1,54 @@
+name: Test, build and publish to GitHub Pages
+
+# Every push runs the tests and the production build; only if both pass is dist/
+# published into the `gh-pages` branch under $PUBLISH_DIR (Pages is served from
+# that branch, so several builds of the game can live side by side).
+on:
+  push:
+    branches: [main, 3d-sonnet-5-5-xhigh]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One publisher at a time: every build pushes to the same gh-pages branch.
+concurrency:
+  group: pages-publish
+  cancel-in-progress: false
+
+env:
+  PUBLISH_DIR: 3d-sonnet-5.5-xhigh
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Publish dist/ to gh-pages/${{ env.PUBLISH_DIR }}
+        run: |
+          test -n "$PUBLISH_DIR"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          remote="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$remote" gh-pages > /dev/null; then
+            git clone --depth 1 --branch gh-pages "$remote" site
+          else
+            git init --initial-branch gh-pages site
+            git -C site remote add origin "$remote"
+          fi
+          rm -rf "site/$PUBLISH_DIR"
+          mkdir -p "site/$PUBLISH_DIR"
+          cp -r dist/. "site/$PUBLISH_DIR/"
+          touch site/.nojekyll
+          cd site
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "Publish $PUBLISH_DIR from ${{ github.sha }}"
+          git push origin gh-pages
