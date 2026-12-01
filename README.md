@@ -5,8 +5,7 @@ Action*: ride the lifts down a cutaway mall, trade shots with men in black, sear
 then drive away in the wood-panelled getaway wagon. Built with Three.js; every model, glyph, song and sound is generated
 from source.
 
-**[▶ Play in your browser](https://rlorca.github.io/mall-action/3d-sonnet-5.5-xhigh/)** (goes live when this branch is
-pushed and its workflow has run)
+**[▶ Play in your browser](https://rlorca.github.io/mall-action/3d-sonnet-5.5-xhigh/)**
 
 | | |
 |---|---|
@@ -166,6 +165,8 @@ Context worth knowing when comparing runs:
 - The `3d_mall` branch already held another implementation. Its file names showed up while locating the brief; none of
   its files were opened. The only thing read from another entry was the shared publish workflow, as `AGENTS.md` directs.
 - The harness sent a few automated reminders to post a progress note.
+- The first commit on this branch is the run as delivered. Publishing was requested afterwards; the changes made for it
+  are a longer test timeout for CI runners and the README's play link and notes.
 
 ## Disclaimer
 
