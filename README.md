@@ -51,6 +51,16 @@ with the table above, and it has not been assessed.
 |---|---|---|
 | Claude Sonnet 5.5 (xhigh) | [`3d-sonnet-5-5-xhigh`](../../tree/3d-sonnet-5-5-xhigh) | https://rlorca.github.io/mall-action/3d-sonnet-5.5-xhigh/ |
 
+## Isometric variant (Three.js)
+
+Another benchmark version: [`one-shot-prompt.md`](one-shot-prompt.md) plus one extra instruction, to build the game
+as an isometric game in the style of *Syndicate* and *Police Quest: SWAT 2*, considering Three.js. Its results are
+not comparable with the tables above, and it has not been assessed.
+
+| Model | Branch | Play it |
+|---|---|---|
+| Claude Opus 5.5 | [`iso-opus-5-5`](../../tree/iso-opus-5-5) | https://rlorca.github.io/mall-action/iso-opus-5.5/ |
+
 ## Using it as a benchmark
 
 When a new model comes out, give it [`one-shot-prompt.md`](one-shot-prompt.md) in an empty directory, let it work
