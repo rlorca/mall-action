@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MALL ACTION - FLICKERSOFT</title>
+    <link rel="icon" href="data:," />
+    <meta name="description" content="MALL ACTION: an 8-bit isometric spy caper in an 80s shopping mall." />
+    <style>
+      html, body { margin: 0; padding: 0; background: #000; overflow: hidden; height: 100%; }
+      canvas#game { display: block; image-rendering: pixelated; }
+      #msg { color: #fcfcfc; font: 16px monospace; text-align: center; padding-top: 30vh; display: none; white-space: pre-line; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" tabindex="0"></canvas>
+    <div id="msg"></div>
+    <noscript><div style="color:#fff;font:16px monospace;text-align:center;padding-top:30vh">MALL ACTION needs JavaScript.</div></noscript>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
