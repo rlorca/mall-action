@@ -1,0 +1,1 @@
+{"name":"mall-action","version":"1.0.0","scripts":{"test":"node --test test.cjs","build":"mkdir -p dist && cp index.html *.js dist && cp -R splash dist/","dev":"python3 -m http.server 8076 --bind 127.0.0.1"}}
