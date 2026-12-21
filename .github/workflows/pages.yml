@@ -1,0 +1,54 @@
+# Test, build, then publish dist/ to a folder of the gh-pages branch. A failing test or build stops the job
+# before anything is published. Several implementations share gh-pages, one folder each.
+name: Test, build and deploy
+
+on:
+  push:
+    branches: [main, opus-5-6]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PUBLISH_DIR: opus-5.6
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # One push to gh-pages at a time. Every workflow that publishes there must use this same group.
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Publish
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          site="$RUNNER_TEMP/site"
+          if git fetch --depth 1 origin gh-pages; then
+            git worktree add -B gh-pages "$site" FETCH_HEAD
+          else
+            git worktree add --orphan -b gh-pages "$site"
+          fi
+          touch "$site/.nojekyll"
+          rm -rf "$site/$PUBLISH_DIR"
+          mkdir -p "$site/$PUBLISH_DIR"
+          cp -R dist/. "$site/$PUBLISH_DIR/"
+          cd "$site"
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'Nothing changed.'
+          else
+            git commit -m "Publish $PUBLISH_DIR from ${GITHUB_SHA::7}"
+            git push origin gh-pages
+          fi
