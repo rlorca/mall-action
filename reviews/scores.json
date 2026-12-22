@@ -10,6 +10,213 @@
   ],
   "implementations": [
     {
+      "name": "Claude Sonnet 5.5 (xhigh), 3D brief",
+      "branch": "3d-sonnet-5-5-xhigh",
+      "folder": "3d-sonnet-5.5-xhigh",
+      "variant": true,
+      "brief": {
+        "path": "one_shot_prompt_3d.md",
+        "label": "3D brief"
+      },
+      "technology": "TypeScript + Vite, Three.js models built in code, WebGL CRT and Web Audio",
+      "written": "2026-12-01",
+      "commit": "3a58c165a870da7d22a40d5c35f6c43d3b8aa33a",
+      "scores": {
+        "gameDesign": 9.3,
+        "architecture": 9.3,
+        "codeDesign": 9.1,
+        "cleanliness": 9,
+        "completeness": 9.6
+      },
+      "note": "The toy shelf fades just enough to see the agent and the search target at 640 × 480. The published run reached loop two with two lives.",
+      "assessment": {
+        "gameDesign": "Behind a yellow shelf in KGB Toys, the agent’s head, blue target outline and both search bars stayed visible at both sizes. The shelf faded as the agent moved behind it. Outside Crookstone, the spy’s low stance and bright muzzle stood out against the blue door. The elevator grille obscured part of the red coat, especially at 640 × 480, but the rider remained easy to track.",
+        "architecture": "The simulation owns the clock, movement and targets. Three.js reads those decisions to pose models and move the cameras. Tests vary the view while checking hits and searches, and check that rule modules stay independent of the browser and renderer. One dependency runs both ways. The store manager calls the agent update, which imports room lookup and exit handling from the manager.",
+        "codeDesign": "The shelf visibility calculation uses camera pitch, shelf height and depth to decide what to fade. The selected fixture keeps its outline. A package pickup protects the player for all 60 frames of the pose plus 20 frames to react. The automatic car checks for living spy passengers separately from player input. These rules address specific ways a change of view or loss of control could cost a life.",
+        "cleanliness": "Strict TypeScript checks unused names. The model builders, named pose functions and tests for camera framing make the 3D requirements easy to trace. The two view files are still long, particularly where the mall view combines building scenery with updating moving actors.",
+        "completeness": "The cutaway mall, raised store camera and jointed models satisfy the central 3D requirements. The suite routes through 25 shuffled levels with protection and enemies removed. In a separate fixed-order run with normal hazards, the controller reached loop two on 14 of 30 seeds without continuing. It read the package locations and used precise combat reactions. Deaths and navigation limits ended other attempts, so that count says little about a first-time player’s chances."
+      },
+      "verification": {
+        "tests": 284,
+        "build": "Clean install, tests and typechecked production build passed. Output matched the deployed files byte for byte",
+        "browser": "All 65 local Chromium checks passed, including the WebGL fallback. With CRT on, the playtest reported 60 fps at 1280 × 960 and 640 × 480. It prepared several scenes. A separate input replay on the published build completed seed 2 with 5,690 points, two lives and three continues. No console errors observed"
+      },
+      "evidence": [
+        {
+          "path": "one_shot_prompt_3d.md",
+          "label": "3D brief"
+        },
+        {
+          "path": "src/render/storeView.ts",
+          "line": 316,
+          "label": "Shelf visibility"
+        },
+        {
+          "path": "src/render/models/characters.ts",
+          "label": "Character models"
+        },
+        {
+          "path": "src/rules/store/search.ts",
+          "line": 61,
+          "label": "Pickup protection"
+        },
+        {
+          "path": "tests/view.test.ts",
+          "line": 114,
+          "label": "View independence"
+        },
+        {
+          "path": "tests/playthrough.test.ts",
+          "line": 10,
+          "label": "Route conditions"
+        },
+        {
+          "path": "tests/bot.ts",
+          "line": 192,
+          "label": "Package lookup"
+        }
+      ]
+    },
+    {
+      "name": "Claude Opus 5.5, isometric variant",
+      "branch": "iso-opus-5-5",
+      "folder": "iso-opus-5.5",
+      "variant": true,
+      "brief": {
+        "path": "README.md#benchmark-notes",
+        "label": "Isometric instructions"
+      },
+      "technology": "TypeScript + Vite, Three.js isometric projection, pixel art, WebGL CRT and Web Audio",
+      "written": "2026-12-02",
+      "commit": "0b3a75ceb136512da894255f54bb9d076196e780",
+      "scores": {
+        "gameDesign": 5.5,
+        "architecture": 8.3,
+        "codeDesign": 6.5,
+        "cleanliness": 8.1,
+        "completeness": 5
+      },
+      "note": "The route stopped at five packages. Shaft A ends on 2F, but its invisible wall on 1F blocks the only approach to Foot Lockpicker.",
+      "assessment": {
+        "gameDesign": "Brickwork, window displays and the cutaway balconies make the stacked floors easy to follow, though the angled signs are small. In Forever 12, a green meter leads into a clear overhead parcel pose. The most consequential feedback problem is on 1F. The corridor looks open, yet walking left from the escalator stops the agent before the final red door. A separate contact check also cost a life with 87 frames left in the forced pickup pose.",
+        "architecture": "The renderer spaces floors 60 pixels apart while the rules keep the original 48-pixel gap. A shared camera transform and sprite pool handle the isometric view. The main game step owns overlays and power timers and keeps the mall running during store visits. The large mall module has separate foreground and background updates, so changes to shared hazards require checking both paths.",
+        "codeDesign": "Surface generation correctly lays floor beneath shaft A. Horizontal movement checks the shaft’s x range at every height, then allows entry only near a served floor. On 1F the agent stops at x = 120, y = 256. The lowest allowed crossing is y = 216, and even Sneakers reached only about y = 230 in the jump checks. The store code handles local geometry better, ranking nearby fixtures by facing and distance.",
+        "cleanliness": "Typed store definitions, annotated room grids and the projection notes make it easy to compare a scene with its rules. The sprite tests check the art contracts used by the parallel contributors. Movement, cars, collisions and crowd logic share a mall file of more than 1,400 lines. That separation between the surface and wall checks makes their disagreement easy to miss.",
+        "completeness": "Five target stores yielded packages with enemies active. Foot Lockpicker sits at x = 52, across the blocked strip. Both the escalator and the lifts serving 1F land to its right, leaving no ordinary route to the sixth package or the getaway. The level-clear test supplies all six packages before placing the player by the wagon. A prepared clear also carried Radar into loop two despite its one-level duration."
+      },
+      "verification": {
+        "tests": 317,
+        "build": "Clean install, tests and typechecked production build passed. Output matched the deployed files byte for byte",
+        "browser": "On the published build with CRT on, keyboard input on seed 4 covered the lift, Forever 12, a single-tap pickup, map and pause. Stepped input returned to the door. A separate seed 8 replay collected five packages and stopped at x = 120 on 1F even after a jump-kick. No console errors observed. Isolated simulation checks tried 38 jump timings from each side with and without Sneakers"
+      },
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 113,
+          "label": "Isometric instructions and contributors"
+        },
+        {
+          "path": "src/render/mallView.ts",
+          "line": 21,
+          "label": "Balcony spacing"
+        },
+        {
+          "path": "src/game/layout.ts",
+          "line": 33,
+          "label": "Shafts, escalators and shops"
+        },
+        {
+          "path": "src/game/mall.ts",
+          "line": 61,
+          "label": "Floor surfaces"
+        },
+        {
+          "path": "src/game/mall.ts",
+          "line": 97,
+          "label": "Horizontal collision"
+        },
+        {
+          "path": "src/game/room.ts",
+          "line": 590,
+          "label": "Pickup and contact"
+        },
+        {
+          "path": "tests/flow.test.ts",
+          "line": 205,
+          "label": "Prepared getaway"
+        },
+        {
+          "path": "src/game/game.ts",
+          "line": 117,
+          "label": "Loop reset"
+        }
+      ]
+    },
+    {
+      "name": "GPT-6.3-Astra medium",
+      "branch": "gpt-6-3-astra-medium",
+      "folder": "gpt-6.3-astra-medium",
+      "technology": "JavaScript, Canvas 2D and Web Audio",
+      "written": "2026-12-11",
+      "commit": "aa1e59df8489f421e687d6af2b90a2b9d517b685",
+      "scores": {
+        "gameDesign": 8.6,
+        "architecture": 8.4,
+        "codeDesign": 8.1,
+        "cleanliness": 7.9,
+        "completeness": 9.1
+      },
+      "note": "Seed 818 reached loop two with all three lives. A rider descending onto a waiting spy can die before the elevator awards the crush.",
+      "assessment": {
+        "gameDesign": "Red shop fronts stand out against the darker corridor. The floor sign, map and advancing package count made it easy to follow the route from the first pickup through the sixth. Forever 12’s repeated shirt displays give fewer landmarks inside the store. The biggest surprise came in a lift. A waiting spy could kill the rider just before the car reached the grate.",
+        "architecture": "A seeded 60 Hz simulation handles both views and sends sound events to the audio layer. Mall and room movement live in separate files, and the same controller inputs drive the browser and the Node tests. The build runs without external packages. The scripts share global names and depend on loading order, which the test harness reconstructs from the HTML.",
+        "codeDesign": "The input queue preserves short taps, and the route test exercises actual movement and door transitions. Two timing rules need work. With a spy at y = 48, contact killed the descending rider at y = 37 for zero points. The car checks for a crush only at equal height. In a separate shop check, tapping search from neutral turned the player right. Pressing Right then cancelled the search because the code compares against the buttons held at the start, even when the facing direction stays the same.",
+        "cleanliness": "Short functions, separate dialogue and named tests make the rules approachable. Several choices require cross-referencing files. Power-ups use numeric IDs, room layouts encode coordinates as hexadecimal pairs and shop behaviour depends on array positions. The drawing file combines many scenes, making changes to one store harder to follow.",
+        "completeness": "The supplied route reached loop two on seeds 4, 7, 9 and 818 with all three lives. Seven other sampled seeds exceeded the driver’s wait limits, sometimes on a straight approach to a fixture. Those attempts do not establish a blocked route. Tests also cover Black Friday, the music booth, the cave gift, crowd hazards and gun limits. The lift and search issues affect two specific interactions in an otherwise complete mission."
+      },
+      "verification": {
+        "tests": 18,
+        "build": "Clean install, tests and production build passed. Output matched the deployed files byte for byte",
+        "browser": "The local Chromium playtest used real keys for the opening and prepared later scenes. A separate controller replay from the title on the published seed 818 reached loop two with 4,450 points, three lives and three continues. No console errors observed. The spy and search cases used prepared simulation states"
+      },
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 54,
+          "label": "Run label and setup"
+        },
+        {
+          "path": "rules.spec",
+          "line": 313,
+          "label": "Seed 818 route"
+        },
+        {
+          "path": "rules.spec",
+          "line": 439,
+          "label": "Crush test setup"
+        },
+        {
+          "path": "engine.js",
+          "line": 188,
+          "label": "Contact damage"
+        },
+        {
+          "path": "mall.js",
+          "line": 116,
+          "label": "Descending car"
+        },
+        {
+          "path": "room.js",
+          "line": 273,
+          "label": "Search cancellation"
+        },
+        {
+          "path": "test.cjs",
+          "label": "Test harness"
+        }
+      ]
+    },
+    {
       "name": "Claude Opus 5.6 (high)",
       "branch": "opus-5-6",
       "folder": "opus-5.6",

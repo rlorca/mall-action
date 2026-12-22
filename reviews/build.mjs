@@ -1,8 +1,17 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { escapeHtml, formatWritten, rankedEntries, renderCard, renderScores, repository, validateReview } from './scorecards.mjs';
+import { escapeHtml, formatWritten, orderedEntries, renderCard, renderHeading, renderScores, repository, validateReview } from './scorecards.mjs';
 
 const review = validateReview(JSON.parse(await readFile(new URL('./scores.json', import.meta.url), 'utf8')));
-const entries = rankedEntries(review);
+const entries = orderedEntries(review);
+const rankedCount = entries.filter(entry => !entry.variant).length;
+const variantCount = entries.length - rankedCount;
+const summary = `${entries.length} reviewed · ${rankedCount} ranked${variantCount ? ` · <a href="#variants">${variantCount} variants</a>` : ''}`;
+function variantHeading(index) {
+  return index === rankedCount ? `<div class="review-summary" id="variants">
+    <h2>Separate briefs</h2>
+    <p>Each variant has its own visual requirements. Its scores use the same five criteria and sit outside the main ranking.</p>
+  </div>\n  ` : '';
+}
 const previousLanding = await readFile(new URL('../index.html', import.meta.url), 'utf8').catch(error => {
   if (error.code === 'ENOENT') return '';
   throw error;
@@ -24,6 +33,7 @@ function document(title, stylesheet, content, script = '') {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${escapeHtml(title)}</title>
+<link rel="icon" href="data:," />
 <link rel="stylesheet" href="${stylesheet}" />
 ${script}
 </head>
@@ -45,18 +55,18 @@ const footer = `<footer>
 const landing = document('MALL ACTION — implementation scores', 'reviews/style.css', `
   <h1>MALL ACTION</h1>
   <p class="sub">A SHOPPING MALL ESPIONAGE</p>
-  <p class="intro">An 8-bit spy caper in an 80s shopping mall. A shared brief, built from scratch by different AI models; some entries include constraints and interactive revisions.</p>
+  <p class="intro">AI models built the same 80s shopping mall spy caper from scratch. Some runs had extra constraints or interactive revisions.</p>
   <div class="review-summary">
-    <p class="eyebrow">${entries.length} reviewed implementations · ${reviewedDate}</p>
-    <p>Best score first. All scores are out of 10; overall is the equal average of the five categories.</p>
+    <p class="eyebrow">${summary} · ${reviewedDate}</p>
+    <p>The ranking starts with the highest score. Overall is the average of five equally weighted scores out of 10.</p>
     <a href="reviews/index.html">Methodology &amp; full assessments <span aria-hidden="true">↗</span></a>
   </div>
-  ${entries.map((entry, index) => renderCard(entry, review, index + 1)).join('\n\n  ')}${unreviewedCards.length ? `\n\n  ${unreviewedCards.join('\n\n  ')}` : ''}
+  ${entries.map((entry, index) => variantHeading(index) + renderCard(entry, review, index + 1)).join('\n\n  ')}${unreviewedCards.length ? `\n\n  ${unreviewedCards.join('\n\n  ')}` : ''}
   ${footer}
 `, '<script type="module" src="reviews/enhance.mjs"></script>');
 
-const assessments = entries.map((entry, index) => `<article class="assessment" id="${entry.branch}" aria-labelledby="${entry.branch}-title">
-  <h2 id="${entry.branch}-title"><span class="rank">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(entry.name)}</h2>
+const assessments = entries.map((entry, index) => `${variantHeading(index)}<article class="assessment" id="${entry.branch}" aria-labelledby="${entry.branch}-title">
+  <h2 id="${entry.branch}-title">${renderHeading(entry, index + 1)}</h2>
   <p class="review-note">${escapeHtml(entry.note)}</p>
   ${renderScores(entry, review.criteria)}
   <p class="snapshot">Written <time datetime="${entry.written}">${formatWritten(entry)}</time> · snapshot <a href="${repository}/tree/${entry.commit}"><code>${entry.commit.slice(0, 12)}</code></a> · branch <code>${entry.branch}</code></p>
@@ -73,13 +83,15 @@ const assessments = entries.map((entry, index) => `<article class="assessment" i
 const report = document('MALL ACTION — review methodology and assessments', 'style.css', `
   <p class="back"><a href="../index.html">← All implementations</a></p>
   <h1 class="report-title">IMPLEMENTATION REVIEW</h1>
-  <p class="sub">${reviewedDate} · ${entries.length} current branch snapshots</p>
+  <p class="sub">${reviewedDate} · ${summary}</p>
   <section class="methodology" aria-labelledby="methodology-title">
     <h2 id="methodology-title">How the scores work</h2>
     <p>These are editorial judgments about the implementations at the linked commits, including later fixes. They are not measurements of model capability or ratings of the original one-shot commits.</p>
     <p>Each category is scored from 0 to 10. Overall is their arithmetic mean, rounded to one decimal. Cards sort by that displayed overall score, then prompt completeness, then game design, then branch name in alphabetical order. Scores around 9 indicate strong implementation with minor gaps; 7–8 indicates a solid result with material weaknesses; 4–6 indicates a partial game; 0–3 indicates fundamental blockers or unfinished systems.</p>
     <dl class="reasoning">${review.criteria.map(criterion => `<div><dt>${escapeHtml(criterion.label)}</dt><dd>${escapeHtml(criterion.description)}</dd></div>`).join('\n')}</dl>
     <h3>Review scope</h3>
+    <p>On 22 December 2026, GPT-6.3-Astra medium joined the main ranking. The <a href="#3d-sonnet-5-5-xhigh">Three.js brief</a> asks for models with volume and readable action at two sizes. The <a href="#iso-opus-5-5">isometric run</a> adds a camera and art direction to the original brief. Each variant is scored against its own instructions.</p>
+    <p>For these three builds, recorded controller inputs ran from the title on the published site with normal damage and all enemies active. The drivers knew the package locations. Astra reached loop two on seed 818 and Sonnet on seed 2. Opus collected five packages on seed 8 before a wall blocked the last store. The drivers used different strategies, so their completion counts describe those routes only. Additional checks used prepared situations to isolate specific rules. Browser checks included screenshots and console output. Physical controllers and listening quality were outside this review.</p>
     <p>On 22 December 2026, both Claude 5.6 builds passed real-time Chrome playtests on local sub-paths with the default CRT. Both scripts prepared some scenes. A separate replay on each published build used recorded controller inputs from the title to loop two with normal damage, three starting lives and no continues spent. Opus used seed 1 and Sonnet used seed 7. Opus also completed a real-time keyboard route locally on seed 8 with one continue. Screenshots and console output were checked. These runs did not assess music by ear or use physical gamepads.</p>
     <p>The 5.6 route counts reflect different bot strategies. On seeds 1–30, Opus read package locations, fought in both views and could continue. Sonnet searched unopened fixtures without reading their contents and fought only inside stores. Its additional runs stopped at the first continue or a navigation limit, with a cap of 28,800 frames per run. The separate Sonnet first-package sample used seeds 101–130. These results show what each controller achieved and cannot predict a new player’s success rate.</p>
     <p>GPT-6.2 Astra (xhigh) was assessed on 18 November 2026. Its Node mission driver reached loop two on seeds 1–10 and 17 with ordinary controller inputs and knowledge of the package locations. The published Chromium playtest covered the first package, store exit and following escalator ride. Keyboard and stepped portions are identified in the assessment.</p>
@@ -101,4 +113,4 @@ const report = document('MALL ACTION — review methodology and assessments', 's
 
 await writeFile(new URL('../index.html', import.meta.url), landing);
 await writeFile(new URL('./index.html', import.meta.url), report);
-console.log(`Generated ${entries.length} ranked cards and assessments.`);
+console.log(`Generated ${entries.length} assessments (${rankedCount} ranked, ${variantCount} variants).`);

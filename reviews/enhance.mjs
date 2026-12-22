@@ -1,4 +1,4 @@
-import { escapeHtml, rankedEntries, renderReviewBlock, validateReview } from './scorecards.mjs';
+import { orderedEntries, renderHeading, renderReviewBlock, validateReview } from './scorecards.mjs';
 
 // Implementation CI can replace its own card; restore its assessment and ranking.
 try {
@@ -6,7 +6,7 @@ try {
   if (!response.ok) throw new Error(`Review data returned ${response.status}`);
   const review = validateReview(await response.json());
   const cards = [...document.querySelectorAll('section.card')];
-  const entries = rankedEntries(review);
+  const entries = orderedEntries(review);
   const known = entries.flatMap((entry, index) => {
     const card = cards.find(candidate => candidate.dataset.implementation === entry.branch
       || candidate.querySelector(`a[href="${entry.folder}/"]`));
@@ -19,7 +19,7 @@ try {
     const heading = card.querySelector('h2');
     if (heading) {
       heading.id = `${entry.branch}-title`;
-      heading.innerHTML = `<span class="rank" aria-label="Rank ${index + 1}">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(entry.name)}`;
+      heading.innerHTML = renderHeading(entry, index + 1);
       card.setAttribute('aria-labelledby', heading.id);
     }
     return [card];
@@ -27,6 +27,9 @@ try {
   const unknown = cards.filter(card => !known.includes(card));
   const footer = document.querySelector('main > footer');
   if (footer) for (const card of [...known, ...unknown]) footer.before(card);
+  const divider = document.getElementById('variants');
+  const firstVariant = known.find(card => !card.querySelector('[data-rank]'));
+  if (divider && firstVariant) firstVariant.before(divider);
 } catch (error) {
   // Generated HTML contains the full review, so network failures retain the scores.
   console.warn('Could not refresh implementation assessments:', error);

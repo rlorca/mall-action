@@ -5,6 +5,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>MALL ACTION — review methodology and assessments</title>
+<link rel="icon" href="data:," />
 <link rel="stylesheet" href="style.css" />
 
 </head>
@@ -13,7 +14,7 @@
 
   <p class="back"><a href="../index.html">← All implementations</a></p>
   <h1 class="report-title">IMPLEMENTATION REVIEW</h1>
-  <p class="sub">22 Dec 2026 · 24 current branch snapshots</p>
+  <p class="sub">22 Dec 2026 · 27 reviewed · 25 ranked · <a href="#variants">2 variants</a></p>
   <section class="methodology" aria-labelledby="methodology-title">
     <h2 id="methodology-title">How the scores work</h2>
     <p>These are editorial judgments about the implementations at the linked commits, including later fixes. They are not measurements of model capability or ratings of the original one-shot commits.</p>
@@ -24,6 +25,8 @@
 <div><dt>Code cleanliness</dt><dd>Readability, naming, formatting, duplication, useful comments, type discipline, and removal of unfinished or disconnected code.</dd></div>
 <div><dt>Prompt completeness</dt><dd>Working coverage of the original prompt: traversal, packages, stores, enemies, extras, power-ups, screens, audio, art, input, and technical constraints.</dd></div></dl>
     <h3>Review scope</h3>
+    <p>On 22 December 2026, GPT-6.3-Astra medium joined the main ranking. The <a href="#3d-sonnet-5-5-xhigh">Three.js brief</a> asks for models with volume and readable action at two sizes. The <a href="#iso-opus-5-5">isometric run</a> adds a camera and art direction to the original brief. Each variant is scored against its own instructions.</p>
+    <p>For these three builds, recorded controller inputs ran from the title on the published site with normal damage and all enemies active. The drivers knew the package locations. Astra reached loop two on seed 818 and Sonnet on seed 2. Opus collected five packages on seed 8 before a wall blocked the last store. The drivers used different strategies, so their completion counts describe those routes only. Additional checks used prepared situations to isolate specific rules. Browser checks included screenshots and console output. Physical controllers and listening quality were outside this review.</p>
     <p>On 22 December 2026, both Claude 5.6 builds passed real-time Chrome playtests on local sub-paths with the default CRT. Both scripts prepared some scenes. A separate replay on each published build used recorded controller inputs from the title to loop two with normal damage, three starting lives and no continues spent. Opus used seed 1 and Sonnet used seed 7. Opus also completed a real-time keyboard route locally on seed 8 with one continue. Screenshots and console output were checked. These runs did not assess music by ear or use physical gamepads.</p>
     <p>The 5.6 route counts reflect different bot strategies. On seeds 1–30, Opus read package locations, fought in both views and could continue. Sonnet searched unopened fixtures without reading their contents and fought only inside stores. Its additional runs stopped at the first continue or a navigation limit, with a cap of 28,800 frames per run. The separate Sonnet first-package sample used seeds 101–130. These results show what each controller achieved and cannot predict a new player’s success rate.</p>
     <p>GPT-6.2 Astra (xhigh) was assessed on 18 November 2026. Its Node mission driver reached loop two on seeds 1–10 and 17 with ordinary controller inputs and knowledge of the package locations. The published Chromium playtest covered the first package, store exit and following escalator ride. Keyboard and stepped portions are identified in the assessment.</p>
@@ -51,6 +54,7 @@
 <a href="#bevy-sonnet-5-5">Claude Sonnet 5.5 + Bevy</a>
 <a href="#macroquad-sonnet-5-5">Claude Sonnet 5.5 + Macroquad</a>
 <a href="#opus-5">Claude Opus 5</a>
+<a href="#gpt-6-3-astra-medium">GPT-6.3-Astra medium</a>
 <a href="#rust-gpt-6.1-sol-medium">GPT-6.1 Sol (medium), Rust</a>
 <a href="#opus-5-5">Claude Opus 5.5</a>
 <a href="#gpt-6-1-sol">GPT-6.1 Sol</a>
@@ -61,9 +65,11 @@
 <a href="#gpt-6-sol">GPT-6 Sol</a>
 <a href="#deepseek-v4-pro-high">DeepSeek V4 Pro (high)</a>
 <a href="#gemini-3-6-flash">Gemini 3.6 Flash</a>
-<a href="#haiku-4-5">Claude Haiku 4.5</a></nav>
+<a href="#haiku-4-5">Claude Haiku 4.5</a>
+<a href="#3d-sonnet-5-5-xhigh">Claude Sonnet 5.5 (xhigh), 3D brief</a>
+<a href="#iso-opus-5-5">Claude Opus 5.5, isometric variant</a></nav>
   <article class="assessment" id="opus-5-6" aria-labelledby="opus-5-6-title">
-  <h2 id="opus-5-6-title"><span class="rank">01</span>Claude Opus 5.6 (high)</h2>
+  <h2 id="opus-5-6-title"><span class="rank" aria-label="Rank 1">01</span>Claude Opus 5.6 (high)</h2>
   <p class="review-note">The bot escaped on all 30 seeds with help from known package locations. In RadioShock, the pickup banner cuts off a guard’s joke.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>9.2<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>9.0<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>9.2<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.8<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.6<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>9.2<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-12-21">21 Dec 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/3f5ea42d715d89ef72a48cf7ebc9b092c2c8b108"><code>3f5ea42d715d</code></a> · branch <code>opus-5-6</code></p>
@@ -82,7 +88,7 @@
 </article>
 
 <article class="assessment" id="sonnet-5-5-fable-5-1" aria-labelledby="sonnet-5-5-fable-5-1-title">
-  <h2 id="sonnet-5-5-fable-5-1-title"><span class="rank">02</span>Claude Sonnet 5.5 + Fable 5.1 advisor</h2>
+  <h2 id="sonnet-5-5-fable-5-1-title"><span class="rank" aria-label="Rank 2">02</span>Claude Sonnet 5.5 + Fable 5.1 advisor</h2>
   <p class="review-note">The most legible mall and the first full route replayed in the live build. Plug-in mall modules; two 1,200-line worlds remain.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>9.2<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>9.3<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>9.0<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>9.0<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.6<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>9.2<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-10-08">8 Oct 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/94755064ac8172c81a4f21610becfef39d7411b4"><code>94755064ac81</code></a> · branch <code>sonnet-5-5-fable-5-1</code></p>
@@ -101,7 +107,7 @@
 </article>
 
 <article class="assessment" id="sonnet-5-5-opus-5-5" aria-labelledby="sonnet-5-5-opus-5-5-title">
-  <h2 id="sonnet-5-5-opus-5-5-title"><span class="rank">03</span>Claude Sonnet 5.5 + Opus 5.5 advisor</h2>
+  <h2 id="sonnet-5-5-opus-5-5-title"><span class="rank" aria-label="Rank 3">03</span>Claude Sonnet 5.5 + Opus 5.5 advisor</h2>
   <p class="review-note">A legible mall whose own bot finished the live route without dying. Untyped events, unused-import hacks, and car deaths respawn far away.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>9.1<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>9.1<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.9<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.6<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.6<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>9.1<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-10-09">9 Oct 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/aca8cc817c2e54ff78387953c0457df6e183a231"><code>aca8cc817c2e</code></a> · branch <code>sonnet-5-5-opus-5-5</code></p>
@@ -120,7 +126,7 @@
 </article>
 
 <article class="assessment" id="sonnet-5-5" aria-labelledby="sonnet-5-5-title">
-  <h2 id="sonnet-5-5-title"><span class="rank">04</span>Claude Sonnet 5.5</h2>
+  <h2 id="sonnet-5-5-title"><span class="rank" aria-label="Rank 4">04</span>Claude Sonnet 5.5</h2>
   <p class="review-note">A convincing mall: rich art, fair encounters, and broad coverage. Strong rule boundaries; the store module is oversized.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>9.0<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>9.2<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.8<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.8<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.5<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>9.1<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-09-29">29 Sept 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/c15cebfb129a3bbf3f9fa75764a70f0c68a7b6e0"><code>c15cebfb129a</code></a> · branch <code>sonnet-5-5</code></p>
@@ -139,7 +145,7 @@
 </article>
 
 <article class="assessment" id="sonnet-5-6" aria-labelledby="sonnet-5-6-title">
-  <h2 id="sonnet-5-6-title"><span class="rank">05</span>Claude Sonnet 5.6 (xhigh)</h2>
+  <h2 id="sonnet-5-6-title"><span class="rank" aria-label="Rank 5">05</span>Claude Sonnet 5.6 (xhigh)</h2>
   <p class="review-note">The bot searched without knowing where to look and found a package on its first life in 28 of 30 runs. Radar carries into loop two.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>9.0<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>9.3<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.9<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>9.0<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.5<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>9.1<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-12-22">22 Dec 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/3a308361fef6ac76378a5c6666ceadb0f0adc020"><code>3a308361fef6</code></a> · branch <code>sonnet-5-6</code></p>
@@ -158,7 +164,7 @@
 </article>
 
 <article class="assessment" id="rust-sonnet-5-5-fable-5-1" aria-labelledby="rust-sonnet-5-5-fable-5-1-title">
-  <h2 id="rust-sonnet-5-5-fable-5-1-title"><span class="rank">06</span>Sonnet–Fable, Rust port</h2>
+  <h2 id="rust-sonnet-5-5-fable-5-1-title"><span class="rank" aria-label="Rank 6">06</span>Sonnet–Fable, Rust port</h2>
   <p class="review-note">Faithful, modular Rust port with native/Wasm parity checks. Translation benchmark; invincible route tests and untested browser adapters.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>9.2<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>9.2<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.9<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.7<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.2<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>9.0<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-11-15">15 Nov 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/1de4fe3788bae6371d40b1f317e1dbecff27c50c"><code>1de4fe3788ba</code></a> · branch <code>rust-sonnet-5-5-fable-5-1</code></p>
@@ -177,7 +183,7 @@
 </article>
 
 <article class="assessment" id="gpt-6-2-sol-xhigh" aria-labelledby="gpt-6-2-sol-xhigh-title">
-  <h2 id="gpt-6-2-sol-xhigh-title"><span class="rank">07</span>GPT-6.2 Sol (xhigh)</h2>
+  <h2 id="gpt-6-2-sol-xhigh-title"><span class="rank" aria-label="Rank 7">07</span>GPT-6.2 Sol (xhigh)</h2>
   <p class="review-note">A playable six-package caper with reliable elevator and search rules. Repeated shelf art makes the toy store harder to read at a glance.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>8.6<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>9.1<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.8<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.5<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.3<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>8.9<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-11-17">17 Nov 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/d0f69a40d46479c5030813357c0a25881c49354c"><code>d0f69a40d464</code></a> · branch <code>gpt-6-2-sol-xhigh</code></p>
@@ -196,7 +202,7 @@
 </article>
 
 <article class="assessment" id="gpt-6-2-astra-xhigh" aria-labelledby="gpt-6-2-astra-xhigh-title">
-  <h2 id="gpt-6-2-astra-xhigh-title"><span class="rank">08</span>GPT-6.2 Astra (xhigh)</h2>
+  <h2 id="gpt-6-2-astra-xhigh-title"><span class="rank" aria-label="Rank 8">08</span>GPT-6.2 Astra (xhigh)</h2>
   <p class="review-note">One tap, a raised package and a clear exit make the first store easy to read. Bullets hang in midair while the agent rides an escalator.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>8.9<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>8.6<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.8<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.2<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.4<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>8.8<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-11-18">18 Nov 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/77081c07eefab7f0f04406745b6420c33b46372a"><code>77081c07eefa</code></a> · branch <code>gpt-6-2-astra-xhigh</code></p>
@@ -215,7 +221,7 @@
 </article>
 
 <article class="assessment" id="fable-5-2" aria-labelledby="fable-5-2-title">
-  <h2 id="fable-5-2-title"><span class="rank">09</span>Claude Fable 5.2</h2>
+  <h2 id="fable-5-2-title"><span class="rank" aria-label="Rank 9">09</span>Claude Fable 5.2</h2>
   <p class="review-note">A broad, well-structured caper with strong route coverage. Forced item poses remain vulnerable; store Cinnabomb contact kills are missing.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>8.6<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>8.9<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.5<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.8<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.3<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>8.8<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-11-10">10 Nov 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/2249d2902db7a859cb2c91166873be284e792247"><code>2249d2902db7</code></a> · branch <code>fable-5-2</code></p>
@@ -234,7 +240,7 @@
 </article>
 
 <article class="assessment" id="fable-5-1" aria-labelledby="fable-5-1-title">
-  <h2 id="fable-5-1-title"><span class="rank">10</span>Claude Fable 5.1</h2>
+  <h2 id="fable-5-1-title"><span class="rank" aria-label="Rank 10">10</span>Claude Fable 5.1</h2>
   <p class="review-note">Colorful, generous, and feature-rich, with dependable seeded rules. Large mall and store modules and busy floors limit polish.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>8.7<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>8.7<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.4<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.5<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.4<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>8.7<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-09-29">29 Sept 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/de6cd0d974dcfddf4fd9cd52f9919607cfa2dc48"><code>de6cd0d974dc</code></a> · branch <code>fable-5-1</code></p>
@@ -253,7 +259,7 @@
 </article>
 
 <article class="assessment" id="bevy-sonnet-5-5" aria-labelledby="bevy-sonnet-5-5-title">
-  <h2 id="bevy-sonnet-5-5-title"><span class="rank">11</span>Claude Sonnet 5.5 + Bevy</h2>
+  <h2 id="bevy-sonnet-5-5-title"><span class="rank" aria-label="Rank 11">11</span>Claude Sonnet 5.5 + Bevy</h2>
   <p class="review-note">Broad, modular Rust caper with a Bevy shell. Busy room art, substantial Wasm payload and prepared-state progression checks limit polish.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>8.4<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>8.8<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.5<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.4<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.1<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>8.6<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-11-15">15 Nov 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/0417a7c2e30f3eebb8a79c4b4afcf655b8666dec"><code>0417a7c2e30f</code></a> · branch <code>bevy-sonnet-5-5</code></p>
@@ -272,7 +278,7 @@
 </article>
 
 <article class="assessment" id="macroquad-sonnet-5-5" aria-labelledby="macroquad-sonnet-5-5-title">
-  <h2 id="macroquad-sonnet-5-5-title"><span class="rank">12</span>Claude Sonnet 5.5 + Macroquad</h2>
+  <h2 id="macroquad-sonnet-5-5-title"><span class="rank" aria-label="Rank 12">12</span>Claude Sonnet 5.5 + Macroquad</h2>
   <p class="review-note">Compact framework build with broad mechanics and a testable core. Overlapping dialogue and large world modules reduce polish.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>8.3<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>8.7<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.4<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.5<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.0<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>8.6<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-11-15">15 Nov 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/bba75d6a99e502b5f4bf13a836e4ee46030e6fc0"><code>bba75d6a99e5</code></a> · branch <code>macroquad-sonnet-5-5</code></p>
@@ -291,7 +297,7 @@
 </article>
 
 <article class="assessment" id="opus-5" aria-labelledby="opus-5-title">
-  <h2 id="opus-5-title"><span class="rank">13</span>Claude Opus 5</h2>
+  <h2 id="opus-5-title"><span class="rank" aria-label="Rank 13">13</span>Claude Opus 5</h2>
   <p class="review-note">A thorough, playable caper with strong palette rules and safety fixes. Huge rule files and injected callbacks complicate maintenance.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>8.6<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>8.3<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.1<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.4<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.3<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>8.5<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-09-29">29 Sept 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/6bb30716daec1f9cdbdf7745cee351a1659d1ff4"><code>6bb30716daec</code></a> · branch <code>opus-5</code></p>
@@ -309,8 +315,27 @@
   <p class="back"><a href="../index.html">Back to implementations</a></p>
 </article>
 
+<article class="assessment" id="gpt-6-3-astra-medium" aria-labelledby="gpt-6-3-astra-medium-title">
+  <h2 id="gpt-6-3-astra-medium-title"><span class="rank" aria-label="Rank 14">14</span>GPT-6.3-Astra medium</h2>
+  <p class="review-note">Seed 818 reached loop two with all three lives. A rider descending onto a waiting spy can die before the elevator awards the crush.</p>
+  <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>8.6<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>8.4<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.1<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>7.9<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.1<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>8.4<span> / 10</span></dd></div></dl>
+  <p class="snapshot">Written <time datetime="2026-12-11">11 Dec 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/aa1e59df8489f421e687d6af2b90a2b9d517b685"><code>aa1e59df8489</code></a> · branch <code>gpt-6-3-astra-medium</code></p>
+  <dl class="reasoning"><div><dt>Game design</dt><dd>Red shop fronts stand out against the darker corridor. The floor sign, map and advancing package count made it easy to follow the route from the first pickup through the sixth. Forever 12’s repeated shirt displays give fewer landmarks inside the store. The biggest surprise came in a lift. A waiting spy could kill the rider just before the car reached the grate.</dd></div>
+<div><dt>Code architecture</dt><dd>A seeded 60 Hz simulation handles both views and sends sound events to the audio layer. Mall and room movement live in separate files, and the same controller inputs drive the browser and the Node tests. The build runs without external packages. The scripts share global names and depend on loading order, which the test harness reconstructs from the HTML.</dd></div>
+<div><dt>Code design</dt><dd>The input queue preserves short taps, and the route test exercises actual movement and door transitions. Two timing rules need work. With a spy at y = 48, contact killed the descending rider at y = 37 for zero points. The car checks for a crush only at equal height. In a separate shop check, tapping search from neutral turned the player right. Pressing Right then cancelled the search because the code compares against the buttons held at the start, even when the facing direction stays the same.</dd></div>
+<div><dt>Code cleanliness</dt><dd>Short functions, separate dialogue and named tests make the rules approachable. Several choices require cross-referencing files. Power-ups use numeric IDs, room layouts encode coordinates as hexadecimal pairs and shop behaviour depends on array positions. The drawing file combines many scenes, making changes to one store harder to follow.</dd></div>
+<div><dt>Prompt completeness</dt><dd>The supplied route reached loop two on seeds 4, 7, 9 and 818 with all three lives. Seven other sampled seeds exceeded the driver’s wait limits, sometimes on a straight approach to a fixture. Those attempts do not establish a blocked route. Tests also cover Black Friday, the music booth, the cave gift, crowd hazards and gun limits. The lift and search issues affect two specific interactions in an otherwise complete mission.</dd></div></dl>
+  <div class="verification"><h3>Verification</h3><ul>
+    <li>18 tests passed.</li>
+    <li>Build: Clean install, tests and production build passed. Output matched the deployed files byte for byte.</li>
+    <li>Runtime: The local Chromium playtest used real keys for the opening and prepared later scenes. A separate controller replay from the title on the published seed 818 reached loop two with 4,450 points, three lives and three continues. No console errors observed. The spy and search cases used prepared simulation states.</li>
+  </ul></div>
+  <p class="evidence">Source evidence: <a href="https://github.com/rlorca/mall-action/blob/aa1e59df8489f421e687d6af2b90a2b9d517b685/README.md#L54">Run label and setup</a> · <a href="https://github.com/rlorca/mall-action/blob/aa1e59df8489f421e687d6af2b90a2b9d517b685/rules.spec#L313">Seed 818 route</a> · <a href="https://github.com/rlorca/mall-action/blob/aa1e59df8489f421e687d6af2b90a2b9d517b685/rules.spec#L439">Crush test setup</a> · <a href="https://github.com/rlorca/mall-action/blob/aa1e59df8489f421e687d6af2b90a2b9d517b685/engine.js#L188">Contact damage</a> · <a href="https://github.com/rlorca/mall-action/blob/aa1e59df8489f421e687d6af2b90a2b9d517b685/mall.js#L116">Descending car</a> · <a href="https://github.com/rlorca/mall-action/blob/aa1e59df8489f421e687d6af2b90a2b9d517b685/room.js#L273">Search cancellation</a> · <a href="https://github.com/rlorca/mall-action/blob/aa1e59df8489f421e687d6af2b90a2b9d517b685/test.cjs">Test harness</a></p>
+  <p class="back"><a href="../index.html">Back to implementations</a></p>
+</article>
+
 <article class="assessment" id="rust-gpt-6.1-sol-medium" aria-labelledby="rust-gpt-6.1-sol-medium-title">
-  <h2 id="rust-gpt-6.1-sol-medium-title"><span class="rank">14</span>GPT-6.1 Sol (medium), Rust</h2>
+  <h2 id="rust-gpt-6.1-sol-medium-title"><span class="rank" aria-label="Rank 15">15</span>GPT-6.1 Sol (medium), Rust</h2>
   <p class="review-note">Broad Rust/Wasm caper with focused collision and audio regressions. Large rule files; interactively revised, not a strict one-shot.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>8.2<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>8.5<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.3<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.1<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.0<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>8.4<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-11-14">14 Nov 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/b490b96690b0234dbfec8dd5524971cdbfa10341"><code>b490b96690b0</code></a> · branch <code>rust-gpt-6.1-sol-medium</code></p>
@@ -329,7 +354,7 @@
 </article>
 
 <article class="assessment" id="opus-5-5" aria-labelledby="opus-5-5-title">
-  <h2 id="opus-5-5-title"><span class="rank">15</span>Claude Opus 5.5</h2>
+  <h2 id="opus-5-5-title"><span class="rank" aria-label="Rank 16">16</span>Claude Opus 5.5</h2>
   <p class="review-note">Rich arcade detail and focused rule modules. Pixi scenes own some scoring and timing, and busy rooms weaken visual clarity.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>8.0<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>7.8<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>8.0<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.0<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>8.8<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>8.1<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-09-28">28 Sept 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/8b77751ed9ff8b614f930d81ec75c3d6df4dc1aa"><code>8b77751ed9ff</code></a> · branch <code>opus-5-5</code></p>
@@ -348,7 +373,7 @@
 </article>
 
 <article class="assessment" id="gpt-6-1-sol" aria-labelledby="gpt-6-1-sol-title">
-  <h2 id="gpt-6-1-sol-title"><span class="rank">16</span>GPT-6.1 Sol</h2>
+  <h2 id="gpt-6-1-sol-title"><span class="rank" aria-label="Rank 17">17</span>GPT-6.1 Sol</h2>
   <p class="review-note">A compact, broadly working game with useful route tests. One large rules file, simpler art, and uneven encounter protection hold it back.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>7.5<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>7.5<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>7.2<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>7.7<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>8.5<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>7.7<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-09-29">29 Sept 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/c02a646e080f3f8bce85ea56a0b5c67a0a8af247"><code>c02a646e080f</code></a> · branch <code>gpt-6-1-sol</code></p>
@@ -367,7 +392,7 @@
 </article>
 
 <article class="assessment" id="gpt-6-astra" aria-labelledby="gpt-6-astra-title">
-  <h2 id="gpt-6-astra-title"><span class="rank">17</span>GPT-6 Astra</h2>
+  <h2 id="gpt-6-astra-title"><span class="rank" aria-label="Rank 18">18</span>GPT-6 Astra</h2>
   <p class="review-note">A complete, legible mall with no dependencies, built in forty minutes. Store rooms are flat identical grids; songs are eight-note loops.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>7.4<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>7.8<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>7.2<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>7.0<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>8.0<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>7.5<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-10-09">9 Oct 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/483c7038c15377615489f7e0b8c72545448b9280"><code>483c7038c153</code></a> · branch <code>gpt-6-astra</code></p>
@@ -386,7 +411,7 @@
 </article>
 
 <article class="assessment" id="haiku-5-5" aria-labelledby="haiku-5-5-title">
-  <h2 id="haiku-5-5-title"><span class="rank">18</span>Claude Haiku 5.5</h2>
+  <h2 id="haiku-5-5-title"><span class="rank" aria-label="Rank 19">19</span>Claude Haiku 5.5</h2>
   <p class="review-note">A complete, playable caper with clean rule boundaries. Power-ups never expire, the map breaks stores, and Game Over hides behind shutters.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>6.2<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>7.4<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>6.5<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>7.4<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>7.5<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>7.0<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-10-08">8 Oct 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/1ec98345999f5393af9fe5369fb5d351518f3c1a"><code>1ec98345999f</code></a> · branch <code>haiku-5-5</code></p>
@@ -405,7 +430,7 @@
 </article>
 
 <article class="assessment" id="kimi-k3-1-pro-high" aria-labelledby="kimi-k3-1-pro-high-title">
-  <h2 id="kimi-k3-1-pro-high-title"><span class="rank">19</span>Kimi K3.1 Pro (high)</h2>
+  <h2 id="kimi-k3-1-pro-high-title"><span class="rank" aria-label="Rank 20">20</span>Kimi K3.1 Pro (high)</h2>
   <p class="review-note">Every screen is there on a tidy rules core, but car roofs drop the agent out of the world and the roof start kills most first walks.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>5.6<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>7.0<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>5.8<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>6.0<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>6.8<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>6.2<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-10-24">24 Oct 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/a42596e3a4a741acf91658f744a00461b09e483d"><code>a42596e3a4a7</code></a> · branch <code>kimi-k3-1-pro-high</code></p>
@@ -424,7 +449,7 @@
 </article>
 
 <article class="assessment" id="opus-4-6" aria-labelledby="opus-4-6-title">
-  <h2 id="opus-4-6-title"><span class="rank">20</span>Claude Opus 4.6</h2>
+  <h2 id="opus-4-6-title"><span class="rank" aria-label="Rank 21">21</span>Claude Opus 4.6</h2>
   <p class="review-note">A substantial core, but several features stop at emitted events. Simplified collisions, mismatched audio hooks, and dark art hurt play.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>6.0<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>6.5<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>5.3<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>6.3<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>6.2<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>6.1<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-09-29">29 Sept 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/dc90ad97ff8483b3d4faa4971b39c960799488d0"><code>dc90ad97ff84</code></a> · branch <code>opus-4-6</code></p>
@@ -443,7 +468,7 @@
 </article>
 
 <article class="assessment" id="gpt-6-sol" aria-labelledby="gpt-6-sol-title">
-  <h2 id="gpt-6-sol-title"><span class="rank">21</span>GPT-6 Sol</h2>
+  <h2 id="gpt-6-sol-title"><span class="rank" aria-label="Rank 22">22</span>GPT-6 Sol</h2>
   <p class="review-note">A recognizable, lightweight prototype. Compressed rules hide revived dead spies, loot gaps, weak collisions, and a very small sprite set.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>5.2<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>5.8<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>4.2<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>2.5<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>5.8<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>4.7<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-09-29">29 Sept 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/ef387d79eb3a92c2fcfc4b36c9afb6b8ace3edf7"><code>ef387d79eb3a</code></a> · branch <code>gpt-6-sol</code></p>
@@ -462,7 +487,7 @@
 </article>
 
 <article class="assessment" id="deepseek-v4-pro-high" aria-labelledby="deepseek-v4-pro-high-title">
-  <h2 id="deepseek-v4-pro-high-title"><span class="rank">22</span>DeepSeek V4 Pro (high)</h2>
+  <h2 id="deepseek-v4-pro-high-title"><span class="rank" aria-label="Rank 23">23</span>DeepSeek V4 Pro (high)</h2>
   <p class="review-note">Readable, separated rules, but elevators trap the agent and stores eject them immediately. All 60 tests pass; the build fails.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>1.5<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>6.5<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>3.0<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>6.0<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>2.5<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>3.9<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-10-26">26 Oct 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/5e524e1d4c8484d07ec499cd04f81d73e2db26ab"><code>5e524e1d4c84</code></a> · branch <code>deepseek-v4-pro-high</code></p>
@@ -481,7 +506,7 @@
 </article>
 
 <article class="assessment" id="gemini-3-6-flash" aria-labelledby="gemini-3-6-flash-title">
-  <h2 id="gemini-3-6-flash-title"><span class="rank">23</span>Gemini 3.6 Flash</h2>
+  <h2 id="gemini-3-6-flash-title"><span class="rank" aria-label="Rank 24">24</span>Gemini 3.6 Flash</h2>
   <p class="review-note">Readable scaffolding, but the game loop is unfinished: stores cannot be exited, elevators do not carry the agent, and combat is incomplete.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>2.0<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>4.0<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>3.0<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>5.0<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>2.0<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>3.2<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-09-29">29 Sept 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/3c26ac0a257488aac7ec94680f5e1a4ced465163"><code>3c26ac0a2574</code></a> · branch <code>gemini-3-6-flash</code></p>
@@ -500,7 +525,7 @@
 </article>
 
 <article class="assessment" id="haiku-4-5" aria-labelledby="haiku-4-5-title">
-  <h2 id="haiku-4-5-title"><span class="rank">24</span>Claude Haiku 4.5</h2>
+  <h2 id="haiku-4-5-title"><span class="rank" aria-label="Rank 25">25</span>Claude Haiku 4.5</h2>
   <p class="review-note">The browser never leaves frame zero. Readable pieces exist, but broken timing, disconnected elevators, and instant searches prevent play.</p>
   <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>1.0<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>2.5<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>2.0<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>4.0<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>1.5<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>2.2<span> / 10</span></dd></div></dl>
   <p class="snapshot">Written <time datetime="2026-09-29">29 Sept 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/d2b8c71ca66fbaef022f8dbd42ad99ce56c37b8f"><code>d2b8c71ca66f</code></a> · branch <code>haiku-4-5</code></p>
@@ -515,6 +540,48 @@
     <li>Runtime: Splash remained at frame zero before and after Enter.</li>
   </ul></div>
   <p class="evidence">Source evidence: <a href="https://github.com/rlorca/mall-action/blob/d2b8c71ca66fbaef022f8dbd42ad99ce56c37b8f/src/main.ts">Broken browser timing loop</a> · <a href="https://github.com/rlorca/mall-action/blob/d2b8c71ca66fbaef022f8dbd42ad99ce56c37b8f/src/rules.ts">Rule integration</a> · <a href="https://github.com/rlorca/mall-action/blob/d2b8c71ca66fbaef022f8dbd42ad99ce56c37b8f/src/store.ts">Store interactions</a></p>
+  <p class="back"><a href="../index.html">Back to implementations</a></p>
+</article>
+
+<div class="review-summary" id="variants">
+    <h2>Separate briefs</h2>
+    <p>Each variant has its own visual requirements. Its scores use the same five criteria and sit outside the main ranking.</p>
+  </div>
+  <article class="assessment" id="3d-sonnet-5-5-xhigh" aria-labelledby="3d-sonnet-5-5-xhigh-title">
+  <h2 id="3d-sonnet-5-5-xhigh-title"><span class="rank">Variant</span>Claude Sonnet 5.5 (xhigh), 3D brief</h2>
+  <p class="review-note">The toy shelf fades just enough to see the agent and the search target at 640 × 480. The published run reached loop two with two lives.</p>
+  <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>9.3<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>9.3<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>9.1<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>9.0<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>9.6<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>9.3<span> / 10</span></dd></div></dl>
+  <p class="snapshot">Written <time datetime="2026-12-01">1 Dec 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/3a58c165a870da7d22a40d5c35f6c43d3b8aa33a"><code>3a58c165a870</code></a> · branch <code>3d-sonnet-5-5-xhigh</code></p>
+  <dl class="reasoning"><div><dt>Game design</dt><dd>Behind a yellow shelf in KGB Toys, the agent’s head, blue target outline and both search bars stayed visible at both sizes. The shelf faded as the agent moved behind it. Outside Crookstone, the spy’s low stance and bright muzzle stood out against the blue door. The elevator grille obscured part of the red coat, especially at 640 × 480, but the rider remained easy to track.</dd></div>
+<div><dt>Code architecture</dt><dd>The simulation owns the clock, movement and targets. Three.js reads those decisions to pose models and move the cameras. Tests vary the view while checking hits and searches, and check that rule modules stay independent of the browser and renderer. One dependency runs both ways. The store manager calls the agent update, which imports room lookup and exit handling from the manager.</dd></div>
+<div><dt>Code design</dt><dd>The shelf visibility calculation uses camera pitch, shelf height and depth to decide what to fade. The selected fixture keeps its outline. A package pickup protects the player for all 60 frames of the pose plus 20 frames to react. The automatic car checks for living spy passengers separately from player input. These rules address specific ways a change of view or loss of control could cost a life.</dd></div>
+<div><dt>Code cleanliness</dt><dd>Strict TypeScript checks unused names. The model builders, named pose functions and tests for camera framing make the 3D requirements easy to trace. The two view files are still long, particularly where the mall view combines building scenery with updating moving actors.</dd></div>
+<div><dt>Prompt completeness</dt><dd>The cutaway mall, raised store camera and jointed models satisfy the central 3D requirements. The suite routes through 25 shuffled levels with protection and enemies removed. In a separate fixed-order run with normal hazards, the controller reached loop two on 14 of 30 seeds without continuing. It read the package locations and used precise combat reactions. Deaths and navigation limits ended other attempts, so that count says little about a first-time player’s chances.</dd></div></dl>
+  <div class="verification"><h3>Verification</h3><ul>
+    <li>284 tests passed.</li>
+    <li>Build: Clean install, tests and typechecked production build passed. Output matched the deployed files byte for byte.</li>
+    <li>Runtime: All 65 local Chromium checks passed, including the WebGL fallback. With CRT on, the playtest reported 60 fps at 1280 × 960 and 640 × 480. It prepared several scenes. A separate input replay on the published build completed seed 2 with 5,690 points, two lives and three continues. No console errors observed.</li>
+  </ul></div>
+  <p class="evidence">Source evidence: <a href="https://github.com/rlorca/mall-action/blob/3a58c165a870da7d22a40d5c35f6c43d3b8aa33a/one_shot_prompt_3d.md">3D brief</a> · <a href="https://github.com/rlorca/mall-action/blob/3a58c165a870da7d22a40d5c35f6c43d3b8aa33a/src/render/storeView.ts#L316">Shelf visibility</a> · <a href="https://github.com/rlorca/mall-action/blob/3a58c165a870da7d22a40d5c35f6c43d3b8aa33a/src/render/models/characters.ts">Character models</a> · <a href="https://github.com/rlorca/mall-action/blob/3a58c165a870da7d22a40d5c35f6c43d3b8aa33a/src/rules/store/search.ts#L61">Pickup protection</a> · <a href="https://github.com/rlorca/mall-action/blob/3a58c165a870da7d22a40d5c35f6c43d3b8aa33a/tests/view.test.ts#L114">View independence</a> · <a href="https://github.com/rlorca/mall-action/blob/3a58c165a870da7d22a40d5c35f6c43d3b8aa33a/tests/playthrough.test.ts#L10">Route conditions</a> · <a href="https://github.com/rlorca/mall-action/blob/3a58c165a870da7d22a40d5c35f6c43d3b8aa33a/tests/bot.ts#L192">Package lookup</a></p>
+  <p class="back"><a href="../index.html">Back to implementations</a></p>
+</article>
+
+<article class="assessment" id="iso-opus-5-5" aria-labelledby="iso-opus-5-5-title">
+  <h2 id="iso-opus-5-5-title"><span class="rank">Variant</span>Claude Opus 5.5, isometric variant</h2>
+  <p class="review-note">The route stopped at five packages. Shaft A ends on 2F, but its invisible wall on 1F blocks the only approach to Foot Lockpicker.</p>
+  <dl class="scores" aria-label="Implementation scores out of 10"><div class="score" data-criterion="gameDesign"><dt>Game design</dt><dd>5.5<span> / 10</span></dd></div><div class="score" data-criterion="architecture"><dt>Code architecture</dt><dd>8.3<span> / 10</span></dd></div><div class="score" data-criterion="codeDesign"><dt>Code design</dt><dd>6.5<span> / 10</span></dd></div><div class="score" data-criterion="cleanliness"><dt>Code cleanliness</dt><dd>8.1<span> / 10</span></dd></div><div class="score" data-criterion="completeness"><dt>Prompt completeness</dt><dd>5.0<span> / 10</span></dd></div><div class="score overall" data-criterion="overall"><dt>Overall score</dt><dd>6.7<span> / 10</span></dd></div></dl>
+  <p class="snapshot">Written <time datetime="2026-12-02">2 Dec 2026</time> · snapshot <a href="https://github.com/rlorca/mall-action/tree/0b3a75ceb136512da894255f54bb9d076196e780"><code>0b3a75ceb136</code></a> · branch <code>iso-opus-5-5</code></p>
+  <dl class="reasoning"><div><dt>Game design</dt><dd>Brickwork, window displays and the cutaway balconies make the stacked floors easy to follow, though the angled signs are small. In Forever 12, a green meter leads into a clear overhead parcel pose. The most consequential feedback problem is on 1F. The corridor looks open, yet walking left from the escalator stops the agent before the final red door. A separate contact check also cost a life with 87 frames left in the forced pickup pose.</dd></div>
+<div><dt>Code architecture</dt><dd>The renderer spaces floors 60 pixels apart while the rules keep the original 48-pixel gap. A shared camera transform and sprite pool handle the isometric view. The main game step owns overlays and power timers and keeps the mall running during store visits. The large mall module has separate foreground and background updates, so changes to shared hazards require checking both paths.</dd></div>
+<div><dt>Code design</dt><dd>Surface generation correctly lays floor beneath shaft A. Horizontal movement checks the shaft’s x range at every height, then allows entry only near a served floor. On 1F the agent stops at x = 120, y = 256. The lowest allowed crossing is y = 216, and even Sneakers reached only about y = 230 in the jump checks. The store code handles local geometry better, ranking nearby fixtures by facing and distance.</dd></div>
+<div><dt>Code cleanliness</dt><dd>Typed store definitions, annotated room grids and the projection notes make it easy to compare a scene with its rules. The sprite tests check the art contracts used by the parallel contributors. Movement, cars, collisions and crowd logic share a mall file of more than 1,400 lines. That separation between the surface and wall checks makes their disagreement easy to miss.</dd></div>
+<div><dt>Prompt completeness</dt><dd>Five target stores yielded packages with enemies active. Foot Lockpicker sits at x = 52, across the blocked strip. Both the escalator and the lifts serving 1F land to its right, leaving no ordinary route to the sixth package or the getaway. The level-clear test supplies all six packages before placing the player by the wagon. A prepared clear also carried Radar into loop two despite its one-level duration.</dd></div></dl>
+  <div class="verification"><h3>Verification</h3><ul>
+    <li>317 tests passed.</li>
+    <li>Build: Clean install, tests and typechecked production build passed. Output matched the deployed files byte for byte.</li>
+    <li>Runtime: On the published build with CRT on, keyboard input on seed 4 covered the lift, Forever 12, a single-tap pickup, map and pause. Stepped input returned to the door. A separate seed 8 replay collected five packages and stopped at x = 120 on 1F even after a jump-kick. No console errors observed. Isolated simulation checks tried 38 jump timings from each side with and without Sneakers.</li>
+  </ul></div>
+  <p class="evidence">Source evidence: <a href="https://github.com/rlorca/mall-action/blob/0b3a75ceb136512da894255f54bb9d076196e780/README.md#L113">Isometric instructions and contributors</a> · <a href="https://github.com/rlorca/mall-action/blob/0b3a75ceb136512da894255f54bb9d076196e780/src/render/mallView.ts#L21">Balcony spacing</a> · <a href="https://github.com/rlorca/mall-action/blob/0b3a75ceb136512da894255f54bb9d076196e780/src/game/layout.ts#L33">Shafts, escalators and shops</a> · <a href="https://github.com/rlorca/mall-action/blob/0b3a75ceb136512da894255f54bb9d076196e780/src/game/mall.ts#L61">Floor surfaces</a> · <a href="https://github.com/rlorca/mall-action/blob/0b3a75ceb136512da894255f54bb9d076196e780/src/game/mall.ts#L97">Horizontal collision</a> · <a href="https://github.com/rlorca/mall-action/blob/0b3a75ceb136512da894255f54bb9d076196e780/src/game/room.ts#L590">Pickup and contact</a> · <a href="https://github.com/rlorca/mall-action/blob/0b3a75ceb136512da894255f54bb9d076196e780/tests/flow.test.ts#L205">Prepared getaway</a> · <a href="https://github.com/rlorca/mall-action/blob/0b3a75ceb136512da894255f54bb9d076196e780/src/game/game.ts#L117">Loop reset</a></p>
   <p class="back"><a href="../index.html">Back to implementations</a></p>
 </article>
   <footer>

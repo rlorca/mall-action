@@ -5,6 +5,10 @@ from the branch README benchmark notes or else its first commit), five category 
 at most 140 Unicode characters, rationale, verification, and exact source commits.
 Overall is calculated rather than entered separately.
 
+Set `variant: true` for a separate brief. These entries receive all five scores
+and appear after the ranking in data order. An optional `brief` object with
+`path` and `label` links the card to the instructions at the assessed commit.
+
 An entry may set `playable: false` when no deployed build is available. Its card
 then shows "Build unavailable" in place of a broken Play link; the assessment
 records the reason. Remove that flag after a working build is published.

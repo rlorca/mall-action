@@ -24,6 +24,9 @@ export function validateReview(review) {
       throw new Error(`Invalid implementation path: ${entry.branch}`);
     }
     if (!/^[a-f0-9]{40}$/.test(entry.commit)) throw new Error(`Missing snapshot: ${entry.branch}`);
+    if (entry.variant !== undefined && typeof entry.variant !== 'boolean') {
+      throw new Error(`Invalid variant flag: ${entry.branch}`);
+    }
     if (entry.playable !== undefined && typeof entry.playable !== 'boolean') {
       throw new Error(`Invalid play availability: ${entry.branch}`);
     }
@@ -49,12 +52,22 @@ export function overallScore(entry, criteria) {
 }
 
 export function rankedEntries(review) {
-  return [...review.implementations].sort((a, b) =>
+  return review.implementations.filter(entry => !entry.variant).sort((a, b) =>
     overallScore(b, review.criteria) - overallScore(a, review.criteria)
     || b.scores.completeness - a.scores.completeness
     || b.scores.gameDesign - a.scores.gameDesign
     || a.branch.localeCompare(b.branch),
   );
+}
+
+export function orderedEntries(review) {
+  return [...rankedEntries(review), ...review.implementations.filter(entry => entry.variant)];
+}
+
+export function renderHeading(entry, rank) {
+  const badge = entry.variant ? '<span class="rank">Variant</span>'
+    : `<span class="rank" aria-label="Rank ${rank}">${String(rank).padStart(2, '0')}</span>`;
+  return badge + escapeHtml(entry.name);
 }
 
 /** The date the implementation was written, as shown on the page. */
@@ -73,7 +86,7 @@ export function renderScores(entry, criteria) {
 }
 
 export function renderReviewBlock(entry, criteria, rank, assessmentHref = 'reviews/index.html') {
-  return `<div class="review-block" data-rank="${rank}">
+  return `<div class="review-block"${entry.variant ? '' : ` data-rank="${rank}"`}>
     ${renderScores(entry, criteria)}
     <p class="review-note">${escapeHtml(entry.note)}</p>
     <a class="assessment-link" href="${assessmentHref}#${entry.branch}">Read assessment <span aria-hidden="true">↗</span></a>
@@ -82,13 +95,14 @@ export function renderReviewBlock(entry, criteria, rank, assessmentHref = 'revie
 
 export function renderCard(entry, review, rank) {
   return `<section class="card" data-implementation="${entry.branch}" aria-labelledby="${entry.branch}-title">
-    <h2 id="${entry.branch}-title"><span class="rank" aria-label="Rank ${rank}">${String(rank).padStart(2, '0')}</span>${escapeHtml(entry.name)}</h2>
+    <h2 id="${entry.branch}-title">${renderHeading(entry, rank)}</h2>
     <p class="technology">${escapeHtml(entry.technology)}. Branch <code>${entry.branch}</code>.</p>
     <p class="written">Written <time datetime="${entry.written}">${formatWritten(entry)}</time></p>
     ${renderReviewBlock(entry, review.criteria, rank)}
     <div class="actions">
       ${entry.playable === false ? '<span class="btn">Build unavailable</span>' : `<a class="btn play" href="${entry.folder}/">Play</a>`}
-      <a class="btn" href="${repository}/tree/${entry.branch}">Source code</a>
+      <a class="btn" href="${repository}/tree/${entry.branch}">Source code</a>${entry.brief ? `
+      <a class="btn" href="${repository}/blob/${entry.commit}/${escapeHtml(entry.brief.path)}">${escapeHtml(entry.brief.label)}</a>` : ''}
     </div>
   </section>`;
 }
