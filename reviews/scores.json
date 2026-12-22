@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-18",
+  "reviewedAt": "2026-12-22",
   "scale": 10,
   "criteria": [
     { "key": "gameDesign", "label": "Game design", "description": "Playability, fairness, feedback, pacing, visual readability, and how the mall and store mechanics work together." },
@@ -9,6 +9,148 @@
     { "key": "completeness", "label": "Prompt completeness", "description": "Working coverage of the original prompt: traversal, packages, stores, enemies, extras, power-ups, screens, audio, art, input, and technical constraints." }
   ],
   "implementations": [
+    {
+      "name": "Claude Opus 5.6 (high)",
+      "branch": "opus-5-6",
+      "folder": "opus-5.6",
+      "technology": "TypeScript + Vite, indexed software framebuffer with a WebGL CRT presenter, Web Audio synth",
+      "written": "2026-12-21",
+      "commit": "3f5ea42d715d89ef72a48cf7ebc9b092c2c8b108",
+      "scores": {
+        "gameDesign": 9.2,
+        "architecture": 9,
+        "codeDesign": 9.2,
+        "cleanliness": 8.8,
+        "completeness": 9.6
+      },
+      "note": "The bot escaped on all 30 seeds with help from known package locations. In RadioShock, the pickup banner cuts off a guard’s joke.",
+      "assessment": {
+        "gameDesign": "A search fills a bar over the cabinet and another below the room. Once the agent lifts the parcel, the prompt points to the bright red exit. The darkened shop and grey map entry make it easy to decide where to go next. On seed 1 the RadioShock banner covered the end of the guard’s line about batteries while the security robot’s punchline was still visible. The receipt chase and the newspaper’s illustrated front page give the getaway a satisfying payoff.",
+        "architecture": "Game owns scene transitions, overlays and the run clock. Both views use the same timer for powers and the alarm. A seeded simulation feeds an indexed framebuffer and a separate audio engine. Tests check imports and compare player state and score with rendering enabled and disabled. Cars have a focused module, but the 1,094-line Mall class still coordinates movement, combat, crowds, hazards and the camera.",
+        "codeDesign": "The car update takes separate inputs for occupancy and driving, so a spy can hold the automatic car without steering it. The test suite tries every combination of served floor and parked car. The input queue preserves quick taps across frames. Store searches use a ranked choice of nearby fixtures and face the chosen one. One control differs from the brief. At Forever 12, Down ducked and only Up entered, as documented in the README.",
+        "cleanliness": "Strict TypeScript checks the game, tools and tests for unused names. Named timings, short explanations of collision tolerances and the self-contained splash help when tracing a frame. Several actor records pack many fields onto a line. Some storefront jokes, including “ALL MUST READ”, live in drawing code outside the main copy table.",
+        "completeness": "On seeds 1–30 the supplied controller collected six packages, triggered the getaway and reached loop two every time. Six runs were deathless, 26 needed no continue and 29 reached the first package without a death. The bot reads the hidden package index, so the first pickup measures survival on a known route. Separate tests exercise the fitting room, toys, booth, GameStonk, Black Friday and ten store songs. The overlapping text and Up-only shop entry are the clearest gaps."
+      },
+      "verification": {
+        "tests": 167,
+        "build": "Clean npm ci, npm test and typechecked production build passed. Both output files matched the Pages branch byte for byte",
+        "browser": "Chrome with CRT on. The local sub-path playtest used staged scenes for combat, search, continue and game over. Its separate real-time keyboard bot finished seed 8 in 135 seconds with one continue. Audio samples put the mall below every other sampled track. A stepped replay on the published build finished seed 1 with 7,160 points, one life and all three continues. Inspected screenshots and found no console errors"
+      },
+      "evidence": [
+        {
+          "path": "test/game.test.ts",
+          "line": 215,
+          "label": "Seeded routes and render comparison"
+        },
+        {
+          "path": "tools/autopilot.ts",
+          "line": 122,
+          "label": "Package lookup and pathfinding"
+        },
+        {
+          "path": "tools/playtest.mjs",
+          "line": 272,
+          "label": "Real-time keyboard route"
+        },
+        {
+          "path": "src/game/cars.ts",
+          "line": 36,
+          "label": "Occupancy and gliding"
+        },
+        {
+          "path": "src/game/mall.ts",
+          "line": 435,
+          "label": "Up and Down interactions"
+        },
+        {
+          "path": "src/render/index.ts",
+          "line": 31,
+          "label": "Store and banner drawing order"
+        },
+        {
+          "path": "test/store.test.ts",
+          "line": 277,
+          "label": "Store extras"
+        },
+        {
+          "path": "README.md",
+          "label": "Controls and run notes"
+        }
+      ]
+    },
+    {
+      "name": "Claude Sonnet 5.6 (xhigh)",
+      "branch": "sonnet-5-6",
+      "folder": "sonnet-5.6",
+      "technology": "TypeScript + Vite, Canvas 2D with a WebGL CRT presenter, Web Audio synth",
+      "written": "2026-12-22",
+      "commit": "3a308361fef6ac76378a5c6666ceadb0f0adc020",
+      "scores": {
+        "gameDesign": 9,
+        "architecture": 9.3,
+        "codeDesign": 8.9,
+        "cleanliness": 9,
+        "completeness": 9.5
+      },
+      "note": "The bot searched without knowing where to look and found a package on its first life in 28 of 30 runs. Radar carries into loop two.",
+      "assessment": {
+        "gameDesign": "The striped fitting rooms and clothing racks distinguish Forever 12 at a glance. The search bar, raised parcel and green “PACKAGE SECURED” line confirm a pickup even while guards are talking. Alternating between Forever 12 and RadioShock on seeds 101–130, the bot found the first package on its first life 28 times without reading hidden contents. Pressing Up at a cleared door gives no explanation.",
+        "architecture": "The scene machine handles fades, pause, the directory and continues for both views. The mall update reads like a schedule, with cars, spies, bullets, lamps, people and pickups in separate modules. The browser supplies a pad and consumes sound events. Music selection is testable in isolation. The main maintenance risk is shared mutable state. For example, the player, spy and elevator modules import one another, and the order of their updates matters.",
+        "codeDesign": "The input layer tracks every physical source for each button. Room validation walks outward from the door to check fixture access and guard placement. Search picks a nearby fixture and turns the agent toward it. Elevator tests cover calls from every served floor. One occupancy case slips through. In a prepared test with a spy aiming inside car C, the timer sent the car away because the departure check only considers the player.",
+        "cleanliness": "The small rule modules, named frame constants and comments about collision order make gameplay changes easy to locate. Strict checks include unused names and missing returns. The art tests cover sprite size, palette, window displays and opened fixtures. A few strings bypass the copy table, including the welcome banner and the store status line. Frequent non-null assertions leave some scene assumptions to the reader.",
+        "completeness": "The five standard full routes refresh invincibility every frame. With that option off, six of 30 runs reached loop two without a continue, 20 reached the continue screen and four hit the bot’s navigation limits. The bot fights inside shops but walks through the mall without shooting. These outcomes depend heavily on that strategy. On seed 7, Radar acquired in KGB Toys survived two deaths as intended, then incorrectly marked all six new targets in loop two. Seeds 10 and 23 reproduced the carryover in Node."
+      },
+      "verification": {
+        "tests": 174,
+        "build": "Clean npm ci, npm test and typechecked production build passed. Both output files matched the Pages branch byte for byte",
+        "browser": "Chrome with CRT on. Real-time local play covered arrival and the first elevator. The script used prepared positions, stunned guards for the pickup and set package and life counts for later screens. A separate stepped replay on the published build used only controller inputs from the title. Seed 7 reached loop two with 7,060 points, one life and all three continues. Inspected screenshots including the new directory. No console errors"
+      },
+      "evidence": [
+        {
+          "path": "tests/playthrough.test.ts",
+          "line": 16,
+          "label": "Full routes and first-life sample"
+        },
+        {
+          "path": "tests/autopilot.ts",
+          "line": 32,
+          "label": "Optional invincibility"
+        },
+        {
+          "path": "tests/autopilot.ts",
+          "line": 213,
+          "label": "Search order without hidden contents"
+        },
+        {
+          "path": "src/game/game.ts",
+          "line": 135,
+          "label": "Loop transition and retained run"
+        },
+        {
+          "path": "src/game/mall/elevator.ts",
+          "line": 175,
+          "label": "Automatic departure check"
+        },
+        {
+          "path": "src/game/store/rooms.ts",
+          "line": 250,
+          "label": "Room reachability"
+        },
+        {
+          "path": "src/game/mall/mall.ts",
+          "line": 67,
+          "label": "Frame update order"
+        },
+        {
+          "path": "scripts/playtest.mjs",
+          "label": "Browser setup and checks"
+        },
+        {
+          "path": "README.md",
+          "label": "Controls and run notes"
+        }
+      ]
+    },
     {
       "name": "GPT-6.2 Astra (xhigh)",
       "branch": "gpt-6-2-astra-xhigh",
