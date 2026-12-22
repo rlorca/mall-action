@@ -46,9 +46,9 @@ The [Bevy assessment](https://rlorca.github.io/mall-action/reviews/index.html#be
 
 ## 3D brief (Three.js)
 
-A separate benchmark version: the same game, but the brief asks for a 3D build in Three.js
-([`one_shot_prompt_3d.md`](../../blob/3d-sonnet-5-5-xhigh/one_shot_prompt_3d.md)). Its results are not comparable
-with the table above, and it has not been assessed.
+The [3D brief](../../blob/3d-sonnet-5-5-xhigh/one_shot_prompt_3d.md) asks for a Three.js cutaway mall and
+3D store interiors. The [Sonnet 3D assessment](https://rlorca.github.io/mall-action/reviews/index.html#3d-sonnet-5-5-xhigh)
+scores this version separately from the main ranking.
 
 | Model | Branch | Play it |
 |---|---|---|
@@ -56,9 +56,10 @@ with the table above, and it has not been assessed.
 
 ## Isometric variant (Three.js)
 
-Another benchmark version: [`one-shot-prompt.md`](one-shot-prompt.md) plus one extra instruction, to build the game
-as an isometric game in the style of *Syndicate* and *Police Quest: SWAT 2*, considering Three.js. Its results are
-not comparable with the tables above, and it has not been assessed.
+The [original brief](one-shot-prompt.md) gained an extra instruction to build an isometric game in the style
+of *Syndicate* and *Police Quest: SWAT 2*, considering Three.js. The
+[Opus isometric assessment](https://rlorca.github.io/mall-action/reviews/index.html#iso-opus-5-5)
+scores this version separately from the main ranking.
 
 | Model | Branch | Play it |
 |---|---|---|
