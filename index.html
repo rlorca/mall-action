@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MALL ACTION - FLICKERSOFT</title>
+    <meta name="description" content="An 8-bit spy caper in an 80s shopping mall. A FLICKERSOFT fan homage." />
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+      canvas { position: absolute; image-rendering: pixelated; image-rendering: crisp-edges; }
+      #message { color: #fcfcfc; font: 16px/1.5 monospace; max-width: 32em; margin: 20vh auto; padding: 0 1em; text-align: center; }
+      #message[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="screen" aria-label="Mall Action game screen"></canvas>
+    <div id="message" hidden></div>
+    <noscript>MALL ACTION needs JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

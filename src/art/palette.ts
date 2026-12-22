@@ -1,0 +1,63 @@
+/** The NES-like master palette. Every colour on screen comes from here. */
+export const PALETTE: readonly string[] = [
+  '#7c7c7c', '#0000fc', '#0000bc', '#4428bc', '#940084', '#a80020', '#a81000', '#881400',
+  '#503000', '#007800', '#006800', '#005800', '#004058', '#000000', '#000000', '#000000',
+  '#bcbcbc', '#0078f8', '#0058f8', '#6844fc', '#d800cc', '#e40058', '#f83800', '#e45c10',
+  '#ac7c00', '#00b800', '#00a800', '#00a844', '#008888', '#000000', '#000000', '#000000',
+  '#f8f8f8', '#3cbcfc', '#6888fc', '#9878f8', '#f878f8', '#f85898', '#f87858', '#fca044',
+  '#f8b800', '#b8f818', '#58d854', '#58f898', '#00e8d8', '#787878', '#000000', '#000000',
+  '#fcfcfc', '#a4e4fc', '#b8b8f8', '#d8b8f8', '#f8b8f8', '#f8a4c0', '#f0d0b0', '#fce0a8',
+  '#f8d878', '#d8f878', '#b8f8b8', '#b8f8d8', '#00fcfc', '#f8d8f8', '#000000', '#000000',
+];
+
+/** Named entries used throughout the art and renderer. */
+export const C = {
+  black: 0x0f,
+  white: 0x30,
+  grey: 0x00,
+  lightGrey: 0x10,
+  darkGrey: 0x2d,
+  blue: 0x11,
+  darkBlue: 0x02,
+  navy: 0x01,
+  skyBlue: 0x21,
+  paleBlue: 0x31,
+  periwinkle: 0x22,
+  lavender: 0x32,
+  purple: 0x13,
+  darkPurple: 0x03,
+  violet: 0x23,
+  magenta: 0x14,
+  plum: 0x04,
+  pink: 0x25,
+  palePink: 0x35,
+  hotPink: 0x24,
+  crimson: 0x15,
+  red: 0x16,
+  darkRed: 0x05,
+  wine: 0x06,
+  brown: 0x07,
+  darkBrown: 0x08,
+  orange: 0x17,
+  peach: 0x26,
+  lightOrange: 0x27,
+  gold: 0x28,
+  olive: 0x18,
+  yellow: 0x38,
+  cream: 0x37,
+  skin: 0x36,
+  lime: 0x29,
+  green: 0x1a,
+  darkGreen: 0x0a,
+  forest: 0x0b,
+  mint: 0x3a,
+  seafoam: 0x2b,
+  teal: 0x1c,
+  darkTeal: 0x0c,
+  aqua: 0x2c,
+  cyan: 0x3c,
+} as const;
+
+export function hex(index: number): string {
+  return PALETTE[index] ?? '#ff00ff';
+}
